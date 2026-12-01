@@ -1,0 +1,20 @@
+Results
+
+All experiments use the UCI Car Evaluation dataset with a stratified 80/20 train/test split (about 346 test cars). Random forest results are averaged over 5 runs. Because the test set is small.
+
+Max depth vs. accuracy
+
+Both models underfit at shallow depths. Accuracy is about 80% at depth 2 and even dips at depth 3 (about 77%). Accuracy then climbs steeply from depth 4 to 8 and plateaus at about 97.5-98% from depth 10 onward. The random forest is noticeably better than a single tree at medium depths , but at depth 8 and above the two are nearly identical.
+
+Minimum samples to split vs. accuracy
+
+Both models perform best with small values (2-3) and get worse as the threshold rises, since the tree stops splitting before it has learned all the rules.
+
+Number of trees vs. accuracy
+
+Forest accuracy rises from about 97.4% with 6 trees to about 97.9% at 25 trees, then stays flat, so more than about 25 trees adds nothing. The forest ends up only about 0.1-0.2% above the single tree (dashed line), which is roughly one car in the test set. On this dataset, the forest is not meaningfully better than a single well-tuned tree.
+
+Takeaways
+
+- Tree depth is the most important hyperparameter. Depth of about 10 or more is enough to learn the dataset's rules.
+- The forest helps most when the individual tree is restricted (shallow depth or a high split threshold) and helps little when the tree is already well tuned.
